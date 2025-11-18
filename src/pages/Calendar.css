@@ -83,11 +83,18 @@
   padding: 0.5rem;
   background: white;
   transition: all 0.2s ease;
+  cursor: default;
 }
 
-.calendar-day:hover {
+.calendar-day.has-events {
+  cursor: pointer;
+}
+
+.calendar-day.has-events:hover {
   background: #f8f9ff;
   border-color: #667eea;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(102, 126, 234, 0.2);
 }
 
 .calendar-day.other-month {
@@ -138,9 +145,20 @@
 
 .more-events {
   font-size: 0.7rem;
-  color: #999;
+  color: #667eea;
   text-align: center;
   padding: 0.2rem;
+  cursor: pointer;
+  font-weight: 600;
+  background: rgba(102, 126, 234, 0.1);
+  border-radius: 5px;
+  transition: all 0.2s ease;
+}
+
+.more-events:hover {
+  background: rgba(102, 126, 234, 0.2);
+  color: #764ba2;
+  transform: scale(1.05);
 }
 
 .upcoming-events-section {
@@ -420,6 +438,133 @@
 .join-button-large.cancel:hover {
   transform: translateY(-2px);
   box-shadow: 0 4px 15px rgba(245, 87, 108, 0.4);
+}
+
+/* 날짜별 이벤트 목록 모달 */
+.day-events-modal {
+  max-width: 600px;
+}
+
+.day-events-header {
+  padding: 2rem;
+  text-align: center;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.day-events-header h2 {
+  font-size: 1.8rem;
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+.events-count {
+  color: #667eea;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.day-events-list {
+  padding: 1.5rem;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.day-events-list::-webkit-scrollbar {
+  width: 8px;
+}
+
+.day-events-list::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.day-events-list::-webkit-scrollbar-thumb {
+  background: #667eea;
+  border-radius: 10px;
+}
+
+.day-events-list::-webkit-scrollbar-thumb:hover {
+  background: #764ba2;
+}
+
+.no-events-text {
+  text-align: center;
+  color: #999;
+  padding: 3rem 1rem;
+  font-size: 1.1rem;
+}
+
+.day-event-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: #f8f9ff;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.day-event-item:hover {
+  background: #e8ebff;
+  border-color: #667eea;
+  transform: translateX(5px);
+}
+
+.day-event-item:last-child {
+  margin-bottom: 0;
+}
+
+.event-item-type {
+  font-size: 2rem;
+  flex-shrink: 0;
+}
+
+.event-item-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.event-item-title {
+  font-size: 1.2rem;
+  color: #333;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.event-item-info {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.event-item-time,
+.event-item-location {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.event-item-leader {
+  font-size: 0.85rem;
+  color: #999;
+  margin: 0;
+}
+
+.event-item-arrow {
+  font-size: 1.5rem;
+  color: #667eea;
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+.day-event-item:hover .event-item-arrow {
+  transform: translateX(5px);
 }
 
 @media (max-width: 768px) {

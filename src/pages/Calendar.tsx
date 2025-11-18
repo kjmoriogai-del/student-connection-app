@@ -73,6 +73,7 @@ const Calendar = () => {
   const { events, updateEvent } = useData()
   const [currentDate, setCurrentDate] = useState(new Date())
   const [selectedEvent, setSelectedEvent] = useState<Event | null>(null)
+  const [selectedDate, setSelectedDate] = useState<Date | null>(null)
   const [joinedEvents, setJoinedEvents] = useState<string[]>(getJoinedEvents())
   const [searchParams, setSearchParams] = useSearchParams()
 
@@ -192,7 +193,12 @@ const Calendar = () => {
             return (
               <div
                 key={index}
-                className={`calendar-day ${!isCurrentMonth ? 'other-month' : ''} ${isToday ? 'today' : ''}`}
+                className={`calendar-day ${!isCurrentMonth ? 'other-month' : ''} ${isToday ? 'today' : ''} ${dayEvents.length > 0 ? 'has-events' : ''}`}
+                onClick={() => {
+                  if (dayEvents.length > 0) {
+                    setSelectedDate(day)
+                  }
+                }}
               >
                 <div className="day-number">{format(day, 'd')}</div>
                 <div className="day-events">
@@ -210,7 +216,16 @@ const Calendar = () => {
                     </div>
                   ))}
                   {dayEvents.length > 3 && (
-                    <div className="more-events">+{dayEvents.length - 3}개 더</div>
+                    <div 
+                      className="more-events" 
+                      onClick={(e) => {
+                        e.stopPropagation()
+                        setSelectedDate(day)
+                      }}
+                      title={`${dayEvents.length}개의 행사 모두 보기`}
+                    >
+                      +{dayEvents.length - 3}개 더
+                    </div>
                   )}
                 </div>
               </div>
@@ -241,6 +256,18 @@ const Calendar = () => {
           </div>
         )}
       </div>
+
+      {selectedDate && (
+        <DayEventsModal
+          date={selectedDate}
+          events={getEventsForDay(selectedDate)}
+          onClose={() => setSelectedDate(null)}
+          onEventClick={(event) => {
+            setSelectedDate(null)
+            setSelectedEvent(event)
+          }}
+        />
+      )}
 
       {selectedEvent && (
         <EventModal 
@@ -420,6 +447,59 @@ const EventModal = ({ event, onClose, onJoin, onCancel, isJoined }: EventModalPr
                 </button>
               )}
             </>
+          )}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+interface DayEventsModalProps {
+  date: Date
+  events: Event[]
+  onClose: () => void
+  onEventClick: (event: Event) => void
+}
+
+const DayEventsModal = ({ date, events, onClose, onEventClick }: DayEventsModalProps) => {
+  const eventTypes = {
+    meal: '🍽️',
+    mentoring: '👥',
+    study: '📚',
+    activity: '🎯',
+    other: '📌'
+  }
+
+  return (
+    <div className="modal-overlay" onClick={onClose}>
+      <div className="modal-content day-events-modal" onClick={(e) => e.stopPropagation()}>
+        <button className="modal-close" onClick={onClose}>×</button>
+        <div className="day-events-header">
+          <h2>{format(date, 'yyyy년 M월 d일 (EEE)', { locale: ko })}</h2>
+          <p className="events-count">{events.length}개의 행사</p>
+        </div>
+        <div className="day-events-list">
+          {events.length === 0 ? (
+            <p className="no-events-text">이 날짜에는 행사가 없습니다.</p>
+          ) : (
+            events.map(event => (
+              <div
+                key={event.id}
+                className="day-event-item"
+                onClick={() => onEventClick(event)}
+              >
+                <div className="event-item-type">{eventTypes[event.type]}</div>
+                <div className="event-item-content">
+                  <h3 className="event-item-title">{event.title}</h3>
+                  <div className="event-item-info">
+                    <span className="event-item-time">🕐 {event.time}</span>
+                    <span className="event-item-location">📍 {event.location}</span>
+                  </div>
+                  <p className="event-item-leader">리더: {event.leaderName}</p>
+                </div>
+                <div className="event-item-arrow">›</div>
+              </div>
+            ))
           )}
         </div>
       </div>
