@@ -1,4 +1,4 @@
-import { mockUser, mockEvents } from '../data/mockData'
+import { mockUser } from '../data/mockData'
 import { format } from 'date-fns'
 import ko from 'date-fns/locale/ko'
 import './Profile.css'

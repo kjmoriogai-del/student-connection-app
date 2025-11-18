@@ -258,7 +258,7 @@ interface EventFormProps {
 }
 
 const EventForm = ({ event, leaders, onSave, onCancel }: EventFormProps) => {
-  const [formData, setFormData] = useState<Partial<Event>>({
+  const [formData, setFormData] = useState<Omit<Partial<Event>, 'date'> & { date: string }>({
     title: event?.title || '',
     description: event?.description || '',
     date: event?.date ? format(event.date, 'yyyy-MM-dd') : format(new Date(), 'yyyy-MM-dd'),
@@ -277,7 +277,7 @@ const EventForm = ({ event, leaders, onSave, onCancel }: EventFormProps) => {
     const selectedLeader = leaders.find(l => l.id === formData.leaderId)
     onSave({
       ...formData,
-      date: new Date(formData.date as string),
+      date: new Date(formData.date),
       leaderName: selectedLeader?.name || formData.leaderName
     })
   }
@@ -310,7 +310,7 @@ const EventForm = ({ event, leaders, onSave, onCancel }: EventFormProps) => {
               <input
                 type="date"
                 value={formData.date}
-                onChange={(e) => setFormData({ ...formData, date: e.target.value })}
+                onChange={(e) => setFormData({ ...formData, date: e.target.value as string })}
                 required
               />
             </div>
