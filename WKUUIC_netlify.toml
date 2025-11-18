@@ -1,0 +1,28 @@
+# Netlify 배포 설정 파일
+# WKUUIC - Student Connection App
+
+[build]
+  # 빌드 명령어
+  command = "npm run build"
+  # 빌드 후 배포할 디렉토리
+  publish = "dist"
+
+# 환경 변수 (필요시 추가)
+[build.environment]
+  NODE_VERSION = "18"
+
+# 리다이렉트 설정 (React Router를 위한 SPA 라우팅)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# 헤더 설정
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-XSS-Protection = "1; mode=block"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
